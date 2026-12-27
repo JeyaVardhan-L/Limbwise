@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limbwise: a robot dog you print at home</title>
+<meta name="description" content="Print files for a 12-servo robot dog sized for MG995 servos, with a build guide and a walk tested in simulation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23f0e226' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("motion");</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="assets/app.js"></script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <a class="mark" href="#top" aria-label="Limbwise, top of page">&#10043;</a>
+  <a class="pill" href="#files">Print files</a>
+  <a class="pill" href="#motor">MG995</a>
+  <a class="pill" href="#steps">Build</a>
+  <a class="pill" href="https://github.com/JeyaVardhan-L/Limbwise">GitHub</a>
+  <span class="progress" aria-hidden="true"></span>
+</nav>
+
+<main>
+
+<section class="story" id="top">
+  <div class="pin">
+    <p class="wordmark" aria-hidden="true"><span>L</span><span>I</span><span>M</span><span>B</span><span>W</span><span>I</span><span>S</span><span>E</span></p>
+    <div class="stage" data-stage>
+      <img src="assets/dog.png" alt="The robot dog: a long body on four jointed legs">
+    </div>
+
+    <article class="chapter" data-chapter="0">
+      <h1>A robot dog you print at home.</h1>
+      <p>Twelve MG995 servos. Walks in simulation.</p>
+      <p class="actions"><a class="pill fill" href="#files">Get the files</a><a class="pill" href="#steps">See the build</a></p>
+    </article>
+    <article class="chapter" data-chapter="1">
+      <h2>Pull it apart.</h2>
+      <p>Each joint is held on both sides, so the servo shaft carries no weight.</p>
+    </article>
+    <article class="chapter" data-chapter="2">
+      <h2>Every piece, flat on the bed.</h2>
+      <p><b data-count>0</b> printed pieces. No part needs support.</p>
+    </article>
+    <article class="chapter" data-chapter="3">
+      <h2>Then it walks.</h2>
+      <p>17 cm a second in the simulator. No one here has built it yet.</p>
+    </article>
+
+    <div class="eq" role="img" aria-label="Angles of the twelve joints"></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><p>PRINT &#10043; SCREW &#10043; SOLDER &#10043; WALK &#10043; PRINT &#10043; SCREW &#10043; SOLDER &#10043; WALK &#10043; PRINT &#10043; SCREW &#10043; SOLDER &#10043; WALK</p></div>
+
+<section class="wrap" id="files">
+  <p class="badge">Print files<br>ready to slice</p>
+  <h2>Print the test pieces first.</h2>
+  <p>They show whether your servo and horn fit, before you spend a spool.</p>
+  <p class="actions" role="group" aria-label="Show">
+    <button class="pill" data-filter="all" aria-pressed="true">All</button>
+    <button class="pill" data-filter="first" aria-pressed="false">Test first</button>
+    <button class="pill" data-filter="PLA" aria-pressed="false">PLA</button>
+    <button class="pill" data-filter="TPU" aria-pressed="false">TPU</button>
+  </p>
+  <ul class="cards" data-cards></ul>
+  <p class="actions">
+    <a class="pill fill" href="https://github.com/JeyaVardhan-L/Limbwise/archive/refs/heads/main.zip">Download everything</a>
+    <a class="pill" href="https://github.com/JeyaVardhan-L/Limbwise/tree/main/dog/print/plates">Full print beds, 3MF</a>
+    <a class="pill" href="https://github.com/JeyaVardhan-L/Limbwise/blob/main/dog/parts.md">Shopping list</a>
+  </p>
+</section>
+
+<section class="wrap split" id="motor">
+  <div data-rise>
+    <p class="badge">MG995<br>what changed</p>
+    <h2>Pockets cut for your servo.</h2>
+    <p>The case is 0.2 mm shorter and 0.3 mm narrower than the MG996R original. The clearance check passes.</p>
+  </div>
+  <div data-rise>
+    <h3>Test before you buy twelve</h3>
+    <ul class="checks">
+      <li>It turns 180 degrees, not 360.</li>
+      <li>It lifts 1.1 kg at 8 cm on 6 V.</li>
+      <li>Its horn sits 44 mm above the case bottom.</li>
+      <li>PLA softens near 55 degrees. These parts were designed for PETG.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="steps-pin">
+    <div class="wrap">
+      <p class="badge">Build<br>17 steps</p>
+      <h2>One leg first.</h2>
+    </div>
+    <ol class="track" data-track>
+      <li><img src="dog/pictures/step01_test.webp" alt="" loading="lazy"><h3>Test pieces</h3></li>
+      <li><img src="dog/pictures/step02_power.webp" alt="" loading="lazy"><h3>Power and boards</h3></li>
+      <li><img src="dog/pictures/step04_inserts.webp" alt="" loading="lazy"><h3>Press in the inserts</h3></li>
+      <li><img src="dog/pictures/step06_thigh.webp" alt="" loading="lazy"><h3>Thigh</h3></li>
+      <li><img src="dog/pictures/step07_fork.webp" alt="" loading="lazy"><h3>Hip fork</h3></li>
+      <li><img src="dog/pictures/step08_shin.webp" alt="" loading="lazy"><h3>Shin and foot</h3></li>
+      <li><img src="dog/pictures/step11_legs.webp" alt="" loading="lazy"><h3>Hang on the legs</h3></li>
+      <li><img src="dog/pictures/step14_close.webp" alt="" loading="lazy"><h3>Close the body</h3></li>
+      <li><img src="dog/pictures/step16_zero.webp" alt="" loading="lazy"><h3>Straight legs</h3></li>
+    </ol>
+    <div class="wrap">
+      <p class="actions"><a class="pill fill" href="https://github.com/JeyaVardhan-L/Limbwise/blob/main/dog/build.md">Open the full guide</a></p>
+      <p class="note">Pictures show the larger version of this dog.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p class="note">Modified from an MIT-licensed design. <a href="NOTICE">Credit</a> and <a href="LICENSE">license</a>.</p>
+  <p class="wordmark end" data-rise>LIMBWISE</p>
+</footer>
+</body>
+</html>

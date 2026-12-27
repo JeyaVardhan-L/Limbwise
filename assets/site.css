@@ -1,0 +1,115 @@
+/* Hallmark · design: "Cassette" style reference supplied by the owner (locked system) · signature: the robot takes itself apart and lays out its print bed as you scroll */
+/* waive 54/67: section badges and capital pills are part of the owner's design system */
+:root {
+  --yellow: #f0e226;
+  --ink: #19181a;
+  --black: #000000;
+  --bone: #f5f4f0;
+  --charcoal: #272727;
+  --sand: #d9d7ce;
+  --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --pill: 900px;
+  --gap: 128px;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { color-scheme: dark; scroll-padding-top: 64px; }
+html.motion { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--bone); font: 400 16px/1.4 var(--sans); font-variant-numeric: tabular-nums; }
+h1, h2, h3, b { font-weight: 400; }
+h1, h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.08; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h3 { font-size: 20px; }
+a { color: var(--yellow); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+
+.nav { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 24px; background: var(--ink); }
+.mark { font-size: 24px; line-height: 1; text-decoration: none; margin-right: 8px; }
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--yellow); transform-origin: left; transform: scaleX(0); }
+.pill { display: inline-block; font: 400 13px/1.16 var(--mono); text-transform: uppercase; text-decoration: none; color: var(--yellow); background: var(--ink); border: 1px solid var(--yellow); border-radius: var(--pill); padding: 8px 12px; cursor: pointer; transition: transform .2s var(--ease), background-color .2s; }
+.pill:hover { background-color: var(--charcoal); transform: translateY(-2px); }
+.pill:active { transform: translateY(0); }
+.pill.fill { background: var(--yellow) var(--grain); color: var(--black); }
+.pill.fill:hover { background-color: var(--bone); border-color: var(--bone); }
+.pill[aria-pressed="true"] { background: var(--bone); border-color: var(--bone); color: var(--black); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.wordmark { color: var(--yellow); font-size: 18vw; line-height: 1; text-align: center; white-space: nowrap; }
+.badge { display: inline-block; font: 400 13px/1.3 var(--mono); color: var(--yellow); border: 1px solid var(--yellow); border-radius: var(--pill); padding: 8px 16px; }
+.note { color: var(--sand); }
+
+/* story: without motion it is a plain stack; with motion it pins and scrubs */
+.pin { container-type: inline-size; position: relative; padding: 0 24px; }
+.pin .wordmark { font-size: 18cqi; }
+.pin .wordmark span { display: inline-block; }
+.stage { position: relative; height: 56vh; min-height: 320px; }
+.stage img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.chapter { display: grid; gap: 16px; justify-items: start; max-width: 440px; margin-top: 48px; }
+.eq { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; align-items: end; height: 48px; margin-top: 24px; }
+.eq i { height: 100%; background: var(--yellow) var(--grain); transform-origin: bottom; transform: scaleY(.1); }
+
+.motion .story { height: 620vh; }
+.motion .pin { position: sticky; top: 58px; height: calc(100vh - 58px); height: calc(100svh - 58px); overflow: clip; }
+.motion .pin > .wordmark { position: absolute; inset: 64px 24px auto; z-index: 0; }
+.motion .stage { position: absolute; inset: 0; height: auto; z-index: 1; }
+.motion .chapter { position: absolute; left: 24px; bottom: 80px; z-index: 2; margin: 0; max-width: min(440px, calc(100% - 48px)); opacity: 0; visibility: hidden; transform: translateY(32px); transition: opacity .4s, transform .5s var(--ease), visibility .4s; }
+.motion .chapter.on { opacity: 1; visibility: visible; transform: none; }
+.motion .chapter h1, .motion .chapter h2, .motion .chapter p:not(.actions) { text-shadow: 0 0 12px var(--ink), 0 0 4px var(--ink); }
+.motion .eq { position: absolute; left: 24px; right: 24px; bottom: 16px; z-index: 2; height: 40px; }
+.motion .pin .wordmark span { animation: rise .8s var(--ease) both; }
+.motion .pin .wordmark span:nth-child(2) { animation-delay: .05s; }
+.motion .pin .wordmark span:nth-child(3) { animation-delay: .1s; }
+.motion .pin .wordmark span:nth-child(4) { animation-delay: .15s; }
+.motion .pin .wordmark span:nth-child(5) { animation-delay: .2s; }
+.motion .pin .wordmark span:nth-child(6) { animation-delay: .25s; }
+.motion .pin .wordmark span:nth-child(7) { animation-delay: .3s; }
+.motion .pin .wordmark span:nth-child(8) { animation-delay: .35s; }
+@keyframes rise { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+
+.band { overflow: clip; background: var(--yellow) var(--grain); color: var(--black); margin-top: var(--gap); transform: rotate(-2deg) scale(1.03); }
+.band p { font-size: clamp(32px, 7vw, 96px); line-height: 1.2; white-space: nowrap; will-change: transform; }
+
+.wrap { max-width: 1440px; margin: 0 auto; padding-inline: 24px; }
+section.wrap { padding-top: var(--gap); }
+section.wrap > * + *, .split > div > * + *, .steps .wrap > * + * { margin-top: 24px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+.split > * + * { margin-top: 0 !important; }
+.checks { list-style: none; border-top: 1px solid var(--charcoal); }
+.checks li { border-bottom: 1px solid var(--charcoal); padding: 16px 0; }
+
+.cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); border-top: 1px solid var(--charcoal); border-left: 1px solid var(--charcoal); }
+.cards li { border-right: 1px solid var(--charcoal); border-bottom: 1px solid var(--charcoal); min-width: 0; }
+.cards a { display: grid; gap: 4px; padding: 16px; color: var(--bone); text-decoration: none; }
+.cards img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; transition: transform .4s var(--ease); }
+.cards a:hover img, .cards a:focus-visible img { transform: scale(1.12) rotate(-4deg); }
+.cards span { font: 400 13px/1.4 var(--mono); color: var(--sand); }
+.cards em { font-style: normal; color: var(--yellow); }
+
+.steps { padding-top: var(--gap); }
+.track { list-style: none; display: flex; gap: 16px; padding: 24px; overflow-x: auto; }
+.track li { flex: 0 0 min(78vw, 420px); border: 1px solid var(--charcoal); padding: 16px; display: grid; gap: 16px; }
+.track img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--bone); }
+.motion .steps { height: 320vh; }
+.motion .steps-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 16px; overflow: clip; padding-top: 48px; }
+.motion .track { overflow: visible; width: max-content; will-change: transform; padding-block: 0; }
+.motion .track img { max-height: 36vh; }
+
+.motion [data-rise] { opacity: 0; transform: translateY(48px); transition: opacity .7s, transform .9s var(--ease); }
+.motion [data-rise].seen { opacity: 1; transform: none; }
+
+footer { container-type: inline-size; padding-top: var(--gap); padding-bottom: 24px; }
+.wordmark.end { font-size: 18cqi; }
+
+@media (max-width: 760px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .nav { padding-inline: 12px; }
+  .nav a[href*="github.com"] { display: none; }
+  .wrap, .pin { padding-inline: 16px; }
+  .motion .chapter { left: 16px; bottom: 80px; max-width: calc(100% - 32px); gap: 8px; }
+  .motion .chapter h1 { font-size: 28px; }
+  .motion .eq { left: 16px; right: 16px; }
+  .motion .pin > .wordmark { inset: 88px 16px auto; }
+}
+@media (prefers-reduced-motion: reduce) { .pill, .cards img { transition: none; } .pill:hover, .cards a:hover img { transform: none; } }

@@ -1,0 +1,3 @@
+The robot design, generator and guide in dog/ and generator/ are modified from
+https://github.com/abdumutalipabay0/itwalks (commit b5c74594), MIT license.
+Changes: MG995 servo dimensions, PLA print settings and notes.
