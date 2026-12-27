@@ -8,9 +8,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%23f0e226' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("motion");</script>
+<script>if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("motion"); setTimeout(() => window.limbwise || document.documentElement.classList.remove("motion"), 8000);</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="assets/app.js"></script>
 </head>
@@ -32,6 +32,7 @@
     <p class="wordmark" aria-hidden="true"><span>L</span><span>I</span><span>M</span><span>B</span><span>W</span><span>I</span><span>S</span><span>E</span></p>
     <div class="stage" data-stage>
       <img src="assets/dog.png" alt="The robot dog: a long body on four jointed legs">
+      <p class="loading" role="status" data-loading>Loading parts</p>
     </div>
 
     <article class="chapter" data-chapter="0">
@@ -58,10 +59,12 @@
 
 <div class="band" aria-hidden="true"><p>PRINT &#10043; SCREW &#10043; SOLDER &#10043; WALK &#10043; PRINT &#10043; SCREW &#10043; SOLDER &#10043; WALK &#10043; PRINT &#10043; SCREW &#10043; SOLDER &#10043; WALK</p></div>
 
-<section class="wrap" id="files">
-  <p class="badge">Print files<br>ready to slice</p>
-  <h2>Print the test pieces first.</h2>
-  <p>They show whether your servo and horn fit, before you spend a spool.</p>
+<section class="wrap files" id="files">
+  <div class="head" data-rise>
+    <p class="label">Print files</p>
+    <h2>Print the test pieces first.</h2>
+    <p>They show whether your servo and horn fit, before you spend a spool.</p>
+  </div>
   <p class="actions" role="group" aria-label="Show">
     <button class="pill" data-filter="all" aria-pressed="true">All</button>
     <button class="pill" data-filter="first" aria-pressed="false">Test first</button>
@@ -77,8 +80,8 @@
 </section>
 
 <section class="wrap split" id="motor">
-  <div data-rise>
-    <p class="badge">MG995<br>what changed</p>
+  <div class="head" data-rise>
+    <p class="label">MG995</p>
     <h2>Pockets cut for your servo.</h2>
     <p>The case is 0.2 mm shorter and 0.3 mm narrower than the MG996R original. The clearance check passes.</p>
   </div>
@@ -95,22 +98,22 @@
 
 <section class="steps" id="steps">
   <div class="steps-pin">
-    <div class="wrap">
-      <p class="badge">Build<br>17 steps</p>
+    <div class="wrap head">
+      <p class="label">Build in 17 steps</p>
       <h2>One leg first.</h2>
     </div>
     <ol class="track" data-track>
-      <li><img src="dog/pictures/step01_test.webp" alt="" loading="lazy"><h3>Test pieces</h3></li>
-      <li><img src="dog/pictures/step02_power.webp" alt="" loading="lazy"><h3>Power and boards</h3></li>
-      <li><img src="dog/pictures/step04_inserts.webp" alt="" loading="lazy"><h3>Press in the inserts</h3></li>
-      <li><img src="dog/pictures/step06_thigh.webp" alt="" loading="lazy"><h3>Thigh</h3></li>
-      <li><img src="dog/pictures/step07_fork.webp" alt="" loading="lazy"><h3>Hip fork</h3></li>
-      <li><img src="dog/pictures/step08_shin.webp" alt="" loading="lazy"><h3>Shin and foot</h3></li>
-      <li><img src="dog/pictures/step11_legs.webp" alt="" loading="lazy"><h3>Hang on the legs</h3></li>
-      <li><img src="dog/pictures/step14_close.webp" alt="" loading="lazy"><h3>Close the body</h3></li>
-      <li><img src="dog/pictures/step16_zero.webp" alt="" loading="lazy"><h3>Straight legs</h3></li>
+      <li><img src="dog/pictures/step01_test.webp" alt="" width="800" height="600"><div><b>01</b><h3>Test pieces</h3></div></li>
+      <li><img src="dog/pictures/step02_power.webp" alt="" width="800" height="600"><div><b>02</b><h3>Power and boards</h3></div></li>
+      <li><img src="dog/pictures/step04_inserts.webp" alt="" width="800" height="600"><div><b>04</b><h3>Press in the inserts</h3></div></li>
+      <li><img src="dog/pictures/step06_thigh.webp" alt="" width="800" height="600"><div><b>06</b><h3>Thigh</h3></div></li>
+      <li><img src="dog/pictures/step07_fork.webp" alt="" width="800" height="600"><div><b>07</b><h3>Hip fork</h3></div></li>
+      <li><img src="dog/pictures/step08_shin.webp" alt="" width="800" height="600"><div><b>08</b><h3>Shin and foot</h3></div></li>
+      <li><img src="dog/pictures/step11_legs.webp" alt="" width="800" height="600"><div><b>11</b><h3>Hang on the legs</h3></div></li>
+      <li><img src="dog/pictures/step14_close.webp" alt="" width="800" height="600"><div><b>14</b><h3>Close the body</h3></div></li>
+      <li><img src="dog/pictures/step16_zero.webp" alt="" width="800" height="600"><div><b>16</b><h3>Straight legs</h3></div></li>
     </ol>
-    <div class="wrap">
+    <div class="wrap foot">
       <p class="actions"><a class="pill fill" href="https://github.com/JeyaVardhan-L/Limbwise/blob/main/dog/build.md">Open the full guide</a></p>
       <p class="note">Pictures show the larger version of this dog.</p>
     </div>

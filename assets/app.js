@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 
 const root = document.documentElement;
+window.limbwise = true;
 const motion = root.classList.contains("motion");
 const token = (name) => new THREE.Color(getComputedStyle(root).getPropertyValue(name).trim());
 const yellow = token("--yellow"), sand = token("--sand"), ink = token("--ink"), charcoal = token("--charcoal");
@@ -22,25 +23,27 @@ const progressBar = document.querySelector(".progress");
 const band = document.querySelector(".band p");
 const steps = document.querySelector(".steps");
 const track = document.querySelector("[data-track]");
+/* 0 when a pinned section starts to stick under the nav, 1 when it lets go */
 const through = (el) => {
-  const r = el.getBoundingClientRect();
-  return clamp(-r.top / (r.height - innerHeight));
+  const r = el.getBoundingClientRect(), pin = el.firstElementChild.offsetHeight;
+  return clamp((innerHeight - pin - r.top) / (r.height - pin));
 };
 function onScroll() {
   progressBar.style.transform = `scaleX(${scrollY / Math.max(1, root.scrollHeight - innerHeight)})`;
   if (!motion) return;
   const r = band.parentElement.getBoundingClientRect();
   if (r.top < innerHeight && r.bottom > 0) band.style.transform = `translateX(${(r.top - innerHeight) * 0.6}px)`;
-  track.style.transform = `translateX(${-through(steps) * Math.max(0, track.scrollWidth - innerWidth)}px)`;
+  track.style.transform = `translateX(${-through(steps) * Math.max(0, track.scrollWidth - root.clientWidth)}px)`;
 }
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", onScroll);
 onScroll();
-/* a focused step must be on screen: move the page to the matching scroll position */
 const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); }
-}), { rootMargin: "0px 0px -10%" });
-document.querySelectorAll("[data-rise]").forEach((el) => seen.observe(el));
+}), { rootMargin: "0px 0px -5%" });
+const reveal = (el, i = 0) => { el.dataset.rise = ""; el.style.setProperty("--i", i); seen.observe(el); };
+document.querySelectorAll("[data-rise]").forEach((el) => reveal(el));
+document.querySelectorAll(".checks li").forEach(reveal);
 
 /* ---------- the story ---------- */
 function lights(scene) {
@@ -79,6 +82,11 @@ async function story() {
     return r.json();
   })));
 
+  const total = walk.parts.length + prints.parts.length;
+  const note = document.querySelector("[data-loading]");
+  let done = 0;
+  const tick = (g) => { note.textContent = `Loading parts ${Math.min(++done, total)}/${total}`; return g; };
+
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
@@ -93,12 +101,13 @@ async function story() {
 
   const toneColour = { accent: yellow, light: sand, dark: grey(2.8) };
   const dog = await Promise.all(walk.parts.map(async (p) => {
-    const mesh = new THREE.Mesh(await load(p.mesh), material(toneColour[p.tone]));
+    const mesh = new THREE.Mesh(await load(p.mesh).then(tick), material(toneColour[p.tone]));
     mesh.scale.setScalar(1);
     return mesh;
   }));
   scene.add(...dog);
 
+  await Promise.all(prints.parts.map((p) => load(p.file).then(tick)));
   const pieces = prints.parts.flatMap((p) => Array.from({ length: p.count }, () => p))
     .sort((a, b) => b.size[1] - a.size[1] || b.size[0] - a.size[0]);
   const pieceMeshes = await Promise.all(pieces.map(async (p, i) => {
@@ -119,7 +128,6 @@ async function story() {
   }));
   scene.add(...pieceMeshes);
   el.append(renderer.domElement);
-  el.querySelector("img").remove();
 
   let bed = layout(pieces, 1250), portrait = false;
   new ResizeObserver(() => {
@@ -210,9 +218,9 @@ async function story() {
     const azimuth = THREE.MathUtils.lerp(THREE.MathUtils.lerp(orbit, -90, top), -68, end);
     const elevation = THREE.MathUtils.lerp(16 + 8 * apart, 74, top);
     const near = portrait ? 1050 : 1150;
-    const fit = Math.max(bed.width / camera.aspect, bed.height * 1.15) / (2 * Math.tan(16 * Math.PI / 180)) * 1.12;
+    const fit = Math.max(bed.width / camera.aspect, bed.height * (portrait ? 1.15 : 1.7)) / (2 * Math.tan(16 * Math.PI / 180)) * 1.12;
     const distance = THREE.MathUtils.lerp(near * (portrait ? 1.8 : tall) * (1 + 0.75 * apart), fit, top);
-    const look = new THREE.Vector3(portrait ? 0 : -150 * (1 - apart) * (1 - top), 0, 130 + 40 * apart).lerp(new THREE.Vector3(portrait ? 0 : -160, portrait ? -120 : 0, 0), top);
+    const look = new THREE.Vector3(portrait ? 0 : -170 * (1 - apart) * (1 - top), 0, (portrait ? 130 : 175) + 20 * apart).lerp(new THREE.Vector3(0, portrait ? -120 : -150, 0), top);
     view(azimuth, elevation, distance, look);
 
     const chapter = p < 0.16 ? 0 : p < 0.45 ? 1 : p < 0.78 ? 2 : 3;
@@ -221,9 +229,10 @@ async function story() {
 
     const angles = walking > 0.5 ? walk.angles[frame] : walk.angles[0];
     for (let i = 0; i < eq.children.length; i++) {
-      eq.children[i].style.transform = `scaleY(${clamp(0.1 + Math.abs(angles[i]) / 40)})`;
+      eq.children[i].style.clipPath = `inset(${(4 - Math.ceil(clamp(0.1 + Math.abs(angles[i]) / 40) * 4)) * 25}% 0 0 0)`;
     }
     renderer.render(scene, camera);
+    if (!el.classList.contains("ready")) { el.classList.add("ready"); el.querySelector("img").remove(); }
   });
 }
 
@@ -241,6 +250,7 @@ async function cards() {
       <span><em>${p.count}&times;</em> ${p.plastic}, ${p.walls} walls, ${p.infill}%</span><span>${p.size.join(" x ")} mm</span></a>`;
     li.querySelector("h3").textContent = name[0].toUpperCase() + name.slice(1);
     list.append(li);
+    reveal(li, parts.indexOf(p) % 5);
     return li;
   });
   const filters = document.querySelectorAll("[data-filter]");
@@ -266,6 +276,7 @@ async function cards() {
       camera.lookAt(center);
       renderer.render(scene, camera);
       items[i].querySelector("img").src = renderer.domElement.toDataURL();
+      await new Promise(requestAnimationFrame);
     }
     renderer.dispose();
     renderer.forceContextLoss();
